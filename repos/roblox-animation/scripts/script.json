@@ -1,0 +1,20 @@
+{
+  "voice": "cartoon",
+  "lines": [
+    {"id": "rule", "text": "In this town, every time you lie, you grow taller."},
+    {"id": "school", "text": "One day, my teacher asked for my homework.", "mouth": "teacher"},
+    {"id": "dog", "text": "I said my dog ate it...", "mouth": "hero"},
+    {"id": "ceiling", "text": "and my head hit the ceiling!"},
+    {"id": "brag", "text": "So I told my friends I wasn't even scared of heights.", "mouth": "hero"},
+    {"id": "street", "text": "And I grew taller than every house on the street."},
+    {"id": "turn", "text": "But then..."},
+    {"id": "door", "text": "I couldn't fit through my own front door."},
+    {"id": "mom", "text": "Mom asked if I was okay.", "mouth": "mom"},
+    {"id": "fine", "text": "I said, I'm fine.", "mouth": "hero"},
+    {"id": "again", "text": "And I grew again."},
+    {"id": "truth", "text": "So I told her the truth."},
+    {"id": "notfine", "text": "I'm not fine.", "mouth": "hero"},
+    {"id": "home", "text": "I miss home.", "mouth": "hero"},
+    {"id": "end", "text": "And I was finally small enough to hug."}
+  ]
+}
