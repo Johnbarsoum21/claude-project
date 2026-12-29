@@ -14,6 +14,7 @@
 |---|---|---|
 | `repos/explainer-video` | [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | 133 deterministic Three.js/Canvas styles, 16:9 or 9:16, renders via Playwright + ffmpeg. Run `npm install` inside it once before rendering. |
 | `repos/youtube-automation-agent` | [darkzOGx/youtube-automation-agent](https://github.com/darkzOGx/youtube-automation-agent) | Topic/repo/article → narrated video + Shorts pipeline: scripting, scene review, captions, multi-platform export packs, optional YouTube publishing (OAuth, manual approval required). Runs fully offline with no keys for local storyboards (`npm ci && npm run sample`); hosted AI providers are opt-in. MIT. |
+| `repos/voicestudio` | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | Local TTS, voice cloning, dubbing and transcription (646 languages) via a REST API, for narration. Trimmed to `backend/` + `cli/` only (upstream also ships Electron/mobile/native apps, not needed here). **AGPL-3.0-only** — see `repos/voicestudio/README.md` before reusing its source elsewhere. Not installed yet: needs `uv sync` (or pip) and large `torch`/`torchaudio` downloads. |
 
 ## Adding another engine
 

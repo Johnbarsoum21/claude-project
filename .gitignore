@@ -4,3 +4,6 @@ output/
 *.mov
 *.wav
 .cache/
+.venv/
+__pycache__/
+*.pyc
