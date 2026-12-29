@@ -13,6 +13,7 @@
 | Engine | Source | Notes |
 |---|---|---|
 | `repos/explainer-video` | [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | 133 deterministic Three.js/Canvas styles, 16:9 or 9:16, renders via Playwright + ffmpeg. Run `npm install` inside it once before rendering. |
+| `repos/youtube-automation-agent` | [darkzOGx/youtube-automation-agent](https://github.com/darkzOGx/youtube-automation-agent) | Topic/repo/article → narrated video + Shorts pipeline: scripting, scene review, captions, multi-platform export packs, optional YouTube publishing (OAuth, manual approval required). Runs fully offline with no keys for local storyboards (`npm ci && npm run sample`); hosted AI providers are opt-in. MIT. |
 
 ## Adding another engine
 
