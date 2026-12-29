@@ -1,9 +1,17 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 const W=+(new URLSearchParams(location.search).get('w')||1080),H=W*16/9;
-const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.outputColorSpace=T.SRGBColorSpace;
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;
+const composer=new EffectComposer(R);
+const bloom=new UnrealBloomPass(new T.Vector2(W,H),.22,.35,.97);
 const out=document.createElement('canvas');out.width=W;out.height=H;document.body.appendChild(out);const g=out.getContext('2d');
 export const S=new T.Scene(),cam=new T.PerspectiveCamera(50,9/16,.1,400);
+composer.addPass(new RenderPass(S,cam));composer.addPass(bloom);composer.addPass(new OutputPass());composer.setSize(W,H);
 export function cv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
 export function sky(a='#2fa8ff',b='#8fd8ff',c='#e2f7ff',fog='#c4ecff'){const k=[a,b,c].join();sky.m??={};S.background=sky.m[k]??=cv(8,512,(x,w,h)=>{const q=x.createLinearGradient(0,0,0,h);q.addColorStop(0,a);q.addColorStop(.6,b);q.addColorStop(1,c);x.fillStyle=q;x.fillRect(0,0,w,h)});S.fog=new T.Fog(fog,60,190)}
 sky();
@@ -124,6 +132,6 @@ function overlay(t){const u=W/1080;g.save();g.scale(u,u);g.textAlign='center';g.
  g.restore()}
 export async function run({setup,scene,sound}){TM=await (await fetch('timing.json')).json();captions();setup?.();
  window.info=()=>({duration:TM.duration,lines:TM.lines,...(sound?.()||{})});
- window.frame=(t,q=.92)=>{RT=t;all.forEach(c=>c.root.visible=false);parts.forEach(m=>m.visible=false);hearts.forEach(m=>m.visible=false);bubble=null;scene(t);R.render(S,cam);g.drawImage(R.domElement,0,0);overlay(t);return out.toDataURL('image/jpeg',q)};
+ window.frame=(t,q=.92)=>{RT=t;all.forEach(c=>c.root.visible=false);parts.forEach(m=>m.visible=false);hearts.forEach(m=>m.visible=false);bubble=null;scene(t);composer.render();g.drawImage(R.domElement,0,0);overlay(t);return out.toDataURL('image/jpeg',q)};
  window.kitReady=true}
 export {T};
